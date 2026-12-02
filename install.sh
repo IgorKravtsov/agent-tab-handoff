@@ -10,9 +10,11 @@ NAME="com.shatori.agent_tab_handoff"
 EXT_ID="kojkamipcmblejkdeneeioinhaenlbml"   # fixed by the "key" in extension/manifest.json
 ROOT=$(cd "$(dirname "$0")" && pwd)
 
-# Chromium looks for user-level host manifests in <user data dir>/NativeMessagingHosts.
-# Dia's user data dir is ~/Library/Application Support/Dia/User Data.
-DIRS="${NMH_DIRS:-$HOME/Library/Application Support/Dia/User Data/NativeMessagingHosts}"
+# Dia does NOT read <its user data dir>/NativeMessagingHosts or the Chromium one:
+# it reads Google Chrome's user-level directory (verified on Dia 1.59, 2026-12-02,
+# with probe manifests in all three). Chrome itself uses the same directory.
+# NMH_DIRS overrides (one directory per line).
+DIRS="${NMH_DIRS:-$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts}"
 
 if [ "${1:-}" = "--uninstall" ]; then
   printf '%s\n' "$DIRS" | while IFS= read -r d; do rm -f "$d/$NAME.json" && echo "removed $d/$NAME.json"; done
