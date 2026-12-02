@@ -70,3 +70,7 @@ agent-browser --session $S get text body
 ```
 
 Then take the tab in Dia: the page must show the same `sid…`/`tok…` suffixes, `pref`, and `["item-1","item-2"]` / `checkout` in the "before page code" rows.
+
+## License
+
+[MIT](LICENSE)
