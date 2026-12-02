@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --accent: #2563eb; --muted: #6b7280; --line: rgba(127,127,127,.25); }
+  body { font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; width: 360px; margin: 0; padding: 12px; }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  label.field { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin: 8px 0 4px; }
+  select { width: 100%; padding: 5px; font: inherit; }
+  .tabs { border: 1px solid var(--line); border-radius: 6px; max-height: 200px; overflow: auto; }
+  .tab { display: flex; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .tab:last-child { border-bottom: 0; }
+  .tab input { margin-top: 3px; }
+  .tab .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
+  .tab .u { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
+  .opt { display: flex; gap: 6px; align-items: flex-start; margin: 10px 0; color: var(--muted); font-size: 12px; }
+  button { width: 100%; padding: 8px; font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { margin-top: 10px; font-size: 12px; white-space: pre-wrap; }
+  .err { color: #dc2626; }
+  .empty { color: var(--muted); padding: 8px; }
+</style>
+</head>
+<body>
+  <h1>Take a tab from agent-browser</h1>
+  <label class="field" for="session">Session</label>
+  <select id="session"><option>Loading…</option></select>
+  <label class="field">Tab</label>
+  <div class="tabs" id="tabs"><div class="empty">Loading…</div></div>
+  <label class="opt"><input type="checkbox" id="replace"> <span>Clear this site's existing cookies and storage in this browser first (signs you out of the site here)</span></label>
+  <button id="take" disabled>Take this tab</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

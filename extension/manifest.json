@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Agent Tab Handoff",
+  "version": "0.1.0",
+  "description": "Take over an open tab from a local agent-browser session: same URL, cookies and web storage.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwwGfpOw0E02RY3bgsrz2OYc6vy5erGYIz/rJvL7LNxLsdnOu3jqOrcAxKJz6Yp+9Rgp0jgHuNHvVI+x8HJCg52PBV6jqxYI8C01V7dAN5LxJ3gIjPO+otNAMSWrKb7wAU0VGoBRL6Nn0zf1UkUg1G2Ky/diXdFLBGs/Zr3sLAEoSemmO+b3y/AboQkd749rH8vkNxUXctaZA1GwEOd0PMn6IPHJm9bQz4Ghez+kfMHIx4UzyjzpCnbpND/wHE8BuRdksAZeTSZved7ivbbR3YbBH2YQ+r0rSuvboN98+DkSUIFzn5YPcwfBLdrKN0UFAVxsJ5CdoSPb+nTzQfp/UywIDAQAB",
+  "action": { "default_title": "Take a tab from agent-browser", "default_popup": "popup.html", "default_icon": "icon.png" },
+  "icons": { "128": "icon.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["nativeMessaging", "cookies", "scripting", "tabs", "storage"],
+  "host_permissions": ["<all_urls>"]
+}
