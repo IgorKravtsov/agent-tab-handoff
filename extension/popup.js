@@ -54,7 +54,7 @@ async function load() {
   } catch (e) {
     $('session').replaceChildren(new Option('—'));
     $('tabs').replaceChildren();
-    status(`Native host error: ${e.message}\nRun install.sh and reload the extension.`, true);
+    setStatus(`Native host error: ${e.message}\nRun install.sh and reload the extension.`, true);
     return;
   }
   const sel = $('session');
@@ -75,7 +75,7 @@ $('take').addEventListener('click', async () => {
   const targetId = document.querySelector('input[name=tab]:checked')?.value;
   const session = $('session').value;
   $('take').disabled = true;
-  status('Copying cookies and storage…');
+  setStatus('Copying cookies and storage…');
   chrome.storage.local.set({ lastSession: session });
   const [current] = await chrome.tabs.query({ active: true, currentWindow: true });
   try {
@@ -89,9 +89,9 @@ $('take').addEventListener('click', async () => {
     });
     let text = `Opened ${r.url}\nCookies: ${r.cookiesSet}/${r.cookiesTotal}, localStorage: ${r.localStorage}, sessionStorage: ${r.sessionStorage}`;
     if (r.cookiesFailed.length) text += `\nNot set: ${r.cookiesFailed.join(', ')}`;
-    status(text);
+    setStatus(text);
   } catch (e) {
-    status(e.message, true);
+    setStatus(e.message, true);
   } finally {
     $('take').disabled = false;
   }
